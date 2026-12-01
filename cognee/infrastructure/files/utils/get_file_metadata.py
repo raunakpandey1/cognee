@@ -24,8 +24,8 @@ def _derive_basename(file_path: str) -> str | None:
     "stem", and vice versa). This normalizes both cases:
 
     * percent-decodes ``file://`` URIs (so "Report%20Q1.pdf" -> "Report Q1"),
-    * resolves the basename + stem with ``PureWindowsPath``, which treats both "/"
-      and "\\" as separators on every host OS (so it is OS-agnostic),
+    * uses slash-separated URI paths and preserves literal backslashes in their names,
+    * resolves raw paths with ``PureWindowsPath`` for both separator styles,
     * strips a single trailing extension, preserving the prior ``Path(...).stem``
       semantics (the extension is stored separately in ``FileMetadata["extension"]``).
     """
