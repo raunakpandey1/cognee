@@ -46,6 +46,7 @@ from cognee.infrastructure.files.utils.get_file_metadata import (
         (r"\\server\share\report.pdf", "report"),
         # Extension handling: strip only the last suffix; keep dotfiles intact.
         ("file:///x/archive.tar.gz", "archive.tar"),
+        ("file:///x/Region%5CFrance.txt", r"Region\France"),
         ("file:///x/.gitignore", ".gitignore"),
         # Degenerate input yields no name (fallback handled by the caller).
         ("", None),
